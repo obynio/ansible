@@ -1,0 +1,12 @@
+title {{ soju_title }}
+hostname {{ soju_http_origin }}
+
+db sqlite3 {{ soju_user_home }}/main.db
+message-store fs {{ soju_user_home }}/logs/
+
+tls {{ soju_user_cert_dir }}/cert.pem {{ soju_user_cert_dir }}/key.pem
+
+http-origin {{ soju_http_origin }}
+{% for l in soju_listen %}
+listen {{ l }}
+{% endfor %}

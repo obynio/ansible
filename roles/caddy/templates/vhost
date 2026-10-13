@@ -31,13 +31,18 @@
 {% endfor -%}
 
 {% if vhost.proxy_host %}
-  reverse_proxy {{ vhost.proxy_host }}{% if vhost.proxy_transparent_disable %} {
+  reverse_proxy
+  {{- ' ' ~ vhost.proxy_path if vhost.proxy_path is defined }}
+  {{- ' ' ~ vhost.proxy_host }}
+  {%- if vhost.proxy_transparent_disable %} {
     header_up -X-Forwarded-For
     header_up -X-Forwarded-Proto
     header_up -Host
-  } {% elif vhost.use_xscheme_https %} {
+  }
+  {%- elif vhost.use_xscheme_https %} {
     header_up X-Scheme https
-  } {% endif %}
+  }
+  {%- endif %}
 {% endif %}
 
 {% if vhost.php_fastcgi_enabled %}

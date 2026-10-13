@@ -1,0 +1,8 @@
+[Unit]
+Description=Copy Caddy certificate for soju
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/install -o soju -g soju -m 0644 {{ soju_caddy_cert_dir }}/{{ soju_cert_domain }}/{{ soju_cert_domain }}.crt {{ soju_user_cert_dir }}/cert.pem
+ExecStart=/usr/bin/install -o soju -g soju -m 0600 {{ soju_caddy_cert_dir }}/{{ soju_cert_domain }}/{{ soju_cert_domain }}.key {{ soju_user_cert_dir }}/key.pem
+ExecStartPost=/usr/bin/systemctl try-reload-or-restart soju.service

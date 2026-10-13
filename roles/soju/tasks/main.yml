@@ -1,0 +1,76 @@
+---
+- name: create soju group
+  group:
+    name: '{{ soju_group_name }}'
+    system: true
+
+- name: create soju user
+  user:
+    name: '{{ soju_user_name }}'
+    group: '{{ soju_group_name }}'
+    home: '{{ soju_user_home }}'
+    create_home: true
+    shell: '/usr/sbin/nologin'
+    system: true
+
+- name: directory for soju's copy of the certificate
+  ansible.builtin.file:
+    path: "{{ soju_user_cert_dir }}"
+    state: directory
+    owner: soju
+    group: soju
+    mode: "0700"
+
+- name: install the service unit
+  ansible.builtin.template:
+    src: sync-soju-cert.service.j2
+    dest: /etc/systemd/system/sync-soju-cert.service
+    owner: root
+    group: root
+    mode: "0644"
+  notify:
+    - systemctl daemon-reload
+    - systemctl restart sync
+
+- name: install the timer unit
+  ansible.builtin.template:
+    src: sync-soju-cert.timer.j2
+    dest: /etc/systemd/system/sync-soju-cert.timer
+    owner: root
+    group: root
+    mode: "0644"
+  notify: systemctl daemon-reload
+
+- name: enable and start the timer
+  ansible.builtin.systemd:
+    name: sync-soju-cert.timer
+    enabled: true
+    state: started
+    daemon_reload: true
+
+- name: soju config
+  ansible.builtin.template:
+    src: config.ini.j2
+    dest: '{{ soju_user_home }}/config.ini'
+    owner: root
+    group: soju
+    mode: "0640"
+  notify: systemctl restart soju
+
+- name: soju service unit
+  ansible.builtin.template:
+    src: soju.service.j2
+    dest: /etc/systemd/system/soju.service
+    owner: root
+    group: root
+    mode: "0644"
+  notify:
+    - systemctl daemon-reload
+    - systemctl restart soju
+
+- name: enable soju
+  ansible.builtin.systemd:
+    name: soju
+    enabled: true
+
+# vim: set et st=2 sts=2 sw=2 ts=2:

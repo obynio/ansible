@@ -1,0 +1,16 @@
+---
+# config
+soju_user_name: soju
+soju_group_name: soju
+soju_user_home: '/var/lib/soju'
+soju_title: Joker
+soju_http_origin: irc.leon.re
+soju_cert_domain: irc.leon.re
+soju_caddy_cert_dir: /var/lib/caddy/.local/share/caddy/certificates/acme-v02.api.letsencrypt.org-directory
+soju_user_cert_dir: /var/lib/soju/certs
+soju_listen:
+  - unix+admin:///run/soju/admin
+  - ircs://0.0.0.0:6697
+  - ws+insecure://127.0.0.1:3030
+
+# vim: set et st=2 sts=2 sw=2 ts=2:
