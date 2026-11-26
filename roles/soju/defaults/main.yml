@@ -8,6 +8,10 @@ soju_http_origin: irc.leon.re
 soju_cert_domain: irc.leon.re
 soju_caddy_cert_dir: /var/lib/caddy/.local/share/caddy/certificates/acme-v02.api.letsencrypt.org-directory
 soju_user_cert_dir: /var/lib/soju/certs
+soju_postgres_host: localhost
+soju_postgres_port: 5432
+soju_postgres_db: soju
+soju_postgres_user: soju
 soju_listen:
   - unix+admin:///run/soju/admin
   - ircs://0.0.0.0:6697

@@ -1,8 +1,8 @@
 title {{ soju_title }}
 hostname {{ soju_http_origin }}
 
-db sqlite3 {{ soju_user_home }}/main.db
-message-store fs {{ soju_user_home }}/logs/
+db postgres 'host={{ soju_postgres_host }} port={{ soju_postgres_port }} dbname={{ soju_postgres_db }} user={{ soju_postgres_user }} password={{ soju_postgres_password }} sslmode=disable'
+message-store db
 
 tls {{ soju_user_cert_dir }}/cert.pem {{ soju_user_cert_dir }}/key.pem
 

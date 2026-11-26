@@ -3,7 +3,8 @@ Description=soju IRC bouncer service
 Documentation=https://soju.im/
 Documentation=man:soju(1) man:sojuctl(1)
 Wants=network-online.target
-After=network-online.target
+After=network-online.target postgresql.service
+Requires=postgresql.service
 
 [Service]
 Type=simple
