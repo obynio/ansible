@@ -20,6 +20,7 @@
 - name: create caddy group
   group:
     name: '{{ caddy_group_name }}'
+    gid: '{{ caddy_group_id }}'
     system: true
 
 - name: create caddy user
@@ -27,6 +28,7 @@
     name: '{{ caddy_user_name }}'
     group: '{{ caddy_group_name }}'
     home: '{{ caddy_user_home }}'
+    uid: '{{ caddy_user_id }}'
     create_home: true
     shell: '/usr/sbin/nologin'
     system: true
