@@ -3,7 +3,7 @@
 > One ring to rule them all
 
 These are my Ansible roles that I use to setup my infrastructure.
-These playbook were designed to run against ArchLinux.
+These playbook were designed to run against Ubuntu.
 
 You can run the playbooks using `ansible-playbook playbooks/base.yml` or `vagrant provision`.
 When running on localhost, put the repository in `/etc/ansible`.
