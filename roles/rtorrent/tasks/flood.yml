@@ -1,30 +1,30 @@
 ---
-- name: download nodejs
+- name: Download nodejs
   get_url:
     url: https://deb.nodesource.com/setup_18.x
     dest: /tmp
     mode: 755
 
-- name: setup nodejs
+- name: Setup nodejs
   command: /tmp/setup_18.x
 
-- name: install nodejs
+- name: Install nodejs
   apt:
     state: latest
-    name: 
+    name:
       - nodejs
       - mediainfo
 
-- name: npm install flood
+- name: Npm install flood
   npm:
     name: flood
-    global: yes
+    global: true
 
-- name: create flood systemd service
+- name: Create flood systemd service
   template:
     src: flood.service.j2
     dest: /etc/systemd/system/flood.service
-    mode: 0644
+    mode: "0644"
   notify: service modified
 
 # vim: set et st=2 sts=2 sw=2 ts=2:

@@ -1,27 +1,27 @@
 ---
-- name: install restic
+- name: Install restic
   apt:
     state: latest
     name: restic
 
-- name: restic self-update
+- name: Restic self-update
   shell: restic self-update
 
-- name: add systemd service for restic
+- name: Add systemd service for restic
   template:
     src: restic.service
     dest: /etc/systemd/system/restic.service
-    mode: '0644'
+    mode: "0644"
   notify: systemd reload
 
-- name: add systemd timer for restic
+- name: Add systemd timer for restic
   template:
     src: restic.timer
     dest: /etc/systemd/system/restic.timer
-    mode: '0644'
+    mode: "0644"
   notify: systemd reload
 
-- name: enable and start restic timer
+- name: Enable and start restic timer
   systemd:
     name: restic.timer
     enabled: true

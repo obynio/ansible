@@ -1,35 +1,40 @@
 ---
-- name: setup locales
+- name: Setup locales
   locale_gen:
-    name: '{{ item }}'
+    name: "{{ item }}"
     state: present
   with_items:
     - en_US.UTF-8
     - fr_FR.UTF-8
 
-- name: set localtime to tokyo
+- name: Set localtime to Tokyo
   timezone:
     name: Asia/Tokyo
 
-- name: remove redundant timezone file
+- name: Remove redundant timezone file
   file:
     state: absent
     path: /etc/timezone
 
-- name: add sources.list
-  template:
-    src: 'sources.list'
-    dest: '/etc/apt/sources.list'
-    mode: 0644
-  notify: apt update
+- name: Configure UID and GID allocation ranges
+  ansible.builtin.lineinfile:
+    path: /etc/login.defs
+    regexp: "^\\s*#?\\s*{{ item.key }}\\s+"
+    line: "{{ item.key }}\t{{ item.value }}"
+    state: present
+    backup: true
+  loop:
+    - { key: UID_MIN, value: 1001 }
+    - { key: UID_MAX, value: 60000 }
+    - { key: SYS_UID_MIN, value: 101 }
+    - { key: SYS_UID_MAX, value: 999 }
+    - { key: GID_MIN, value: 1001 }
+    - { key: GID_MAX, value: 60000 }
+    - { key: SYS_GID_MIN, value: 101 }
+    - { key: SYS_GID_MAX, value: 999 }
+  become: true
 
-- name: add ansible repository gpg key
-  apt_key:
-    keyserver: keyserver.ubuntu.com
-    id: 93C4A3FD7BB9C367
-  notify: apt update
-
-- name: install basic packages
+- name: Install basic packages
   apt:
     state: latest
     name:
@@ -48,7 +53,7 @@
       - mtr
       - ansible
 
-- name: install python dev environment
+- name: Install python dev environment
   apt:
     state: latest
     name:
@@ -58,17 +63,17 @@
       - python3-wheel
       - python-is-python3
 
-- name: clean default user home skeleton
+- name: Clean default user home skeleton
   file:
     state: absent
     path: /etc/skel
 
-- name: create group shepard
+- name: Create group shepard
   group:
-      name: users
-      state: present
+    name: users
+    state: present
 
-- name: create user shepard
+- name: Create user shepard
   user:
     name: shepard
     shell: /bin/zsh
@@ -78,28 +83,21 @@
   vars:
     user: shepard
 
-- name: disable swapiness
-  sysctl:
-    name: vm.swappiness
-    value: '0'
-    state: present
-    reload: yes
-
-- name: copy ssh pubkey for shepard
+- name: Copy ssh pubkey for shepard
   authorized_key:
     user: shepard
     state: present
     key: https://github.com/obynio.keys
 
-- name: update sshd_config
+- name: Update sshd_config
   copy:
     src: ssh/sshd_config
     dest: /etc/ssh/sshd_config
     owner: root
     group: root
-    mode: 0644
+    mode: "0644"
 
-- name: reload sshd
+- name: Reload sshd
   service:
     name: sshd
     state: reloaded

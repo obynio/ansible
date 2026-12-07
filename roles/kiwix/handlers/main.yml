@@ -1,17 +1,16 @@
 ---
-
-- name: systemctl daemon-reload
+- name: Systemctl daemon-reload
   listen: service modified
   service:
     daemon_reload: true
 
-- name: kiwix restart
+- name: Kiwix restart
   listen: service modified
   service:
     name: kiwix
     state: restarted
 
-- name: kiwix reload
+- name: Kiwix reload
   service:
     name: kiwix
     state: reloaded

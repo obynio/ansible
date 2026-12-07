@@ -1,89 +1,89 @@
 ---
-- name: download caddy for arm
+- name: Download caddy for arm
   when: ansible_architecture == 'aarch64'
   get_url:
     url: https://caddyserver.com/api/download?os=linux&arch=arm64&p=github.com%2Fcaddy-dns%2Fgandi
-    http_agent: 'Mozilla/5.0'
-    dest: '{{ caddy_bin_path }}'
-    mode: '0755'
+    http_agent: "Mozilla/5.0"
+    dest: "{{ caddy_bin_path }}"
+    mode: "0755"
     force: true
 
-- name: download caddy for x86
+- name: Download caddy for x86
   when: ansible_architecture == 'x86_64'
   get_url:
     url: https://caddyserver.com/api/download?os=linux&arch=amd64&p=github.com%2Fcaddy-dns%2Fgandi
-    http_agent: 'Mozilla/5.0'
-    dest: '{{ caddy_bin_path }}'
-    mode: '0755'
+    http_agent: "Mozilla/5.0"
+    dest: "{{ caddy_bin_path }}"
+    mode: "0755"
     force: true
 
-- name: create caddy group
+- name: Create caddy group
   group:
-    name: '{{ caddy_group_name }}'
-    gid: '{{ caddy_group_id }}'
+    name: "{{ caddy_group_name }}"
+    gid: "{{ caddy_group_id }}"
     system: true
 
-- name: create caddy user
+- name: Create caddy user
   user:
-    name: '{{ caddy_user_name }}'
-    group: '{{ caddy_group_name }}'
-    home: '{{ caddy_user_home }}'
-    uid: '{{ caddy_user_id }}'
+    name: "{{ caddy_user_name }}"
+    group: "{{ caddy_group_name }}"
+    home: "{{ caddy_user_home }}"
+    uid: "{{ caddy_user_id }}"
     create_home: true
-    shell: '/usr/sbin/nologin'
+    shell: "/usr/sbin/nologin"
     system: true
     skeleton: false
 
-- name: create systemd service
+- name: Create systemd service
   template:
     src: caddy.service
     dest: /etc/systemd/system/caddy.service
-    mode: 0644
+    mode: "0644"
   notify: service modified
 
-- name: create config directory
+- name: Create config directory
   file:
-    path: '{{ caddy_config_path }}'
+    path: "{{ caddy_config_path }}"
     state: directory
-    owner: '{{ caddy_user_name }}'
-    group: '{{ caddy_group_name }}'
-    mode: 0755
+    owner: "{{ caddy_user_name }}"
+    group: "{{ caddy_group_name }}"
+    mode: "0755"
 
-- name: create vhosts directory
+- name: Create vhosts directory
   file:
-    path: '{{ caddy_config_path }}/vhosts'
+    path: "{{ caddy_config_path }}/vhosts"
     state: directory
-    owner: '{{ caddy_user_name }}'
-    group: '{{ caddy_group_name }}'
-    mode: 0755
+    owner: "{{ caddy_user_name }}"
+    group: "{{ caddy_group_name }}"
+    mode: "0755"
 
-- name: create log directory
+- name: Create log directory
   file:
-    path: '{{ caddy_log_path }}'
+    path: "{{ caddy_log_path }}"
     state: directory
-    owner: '{{ caddy_user_name }}'
-    group: '{{ caddy_group_name }}'
-    mode: 0755
+    owner: "{{ caddy_user_name }}"
+    group: "{{ caddy_group_name }}"
+    mode: "0755"
 
-- name: copy caddyfile
+- name: Copy caddyfile
   copy:
     src: caddyfile
-    dest: '{{ caddy_config_path }}/caddyfile'
-    owner: '{{ caddy_user_name }}'
-    group: '{{ caddy_group_name }}'
-    mode: 0644
+    dest: "{{ caddy_config_path }}/caddyfile"
+    owner: "{{ caddy_user_name }}"
+    group: "{{ caddy_group_name }}"
+    mode: "0644"
   notify: caddy restart
 
-- name: enable and start caddy service
+- name: Enable and start caddy service
   service:
-    name: 'caddy.service'
+    name: "caddy.service"
     state: started
     enabled: true
 
 - include_tasks: vhosts.yml
   vars:
-    vhost: '{{ caddy_vhost_defaults | combine(vhost_) }}'
-  loop: '{{ caddy_vhosts }}'
+    vhost: "{{ caddy_vhost_defaults | combine(vhost_) }}"
+  loop: "{{ caddy_vhosts }}"
   loop_control:
     loop_var: vhost_
 

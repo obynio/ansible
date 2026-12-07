@@ -1,14 +1,14 @@
 ---
-- name: download nodejs
+- name: Download nodejs
   get_url:
     url: https://deb.nodesource.com/setup_16.x
     dest: /tmp
     mode: 755
 
-- name: setup nodejs
+- name: Setup nodejs
   command: /tmp/setup_16.x
 
-- name: install dependencies
+- name: Install dependencies
   apt:
     state: latest
     name:
@@ -18,134 +18,134 @@
       - nodejs
       - python3-psycopg2
 
-- name: npm install yarn
+- name: Npm install yarn
   npm:
     name: yarn
-    global: yes
+    global: true
 
-- name: create outline system group
+- name: Create outline system group
   group:
-    name: '{{ outline_system_group }}'
+    name: "{{ outline_system_group }}"
     system: true
 
-- name: create outline system user
+- name: Create outline system user
   user:
-    name: '{{ outline_system_user }}'
+    name: "{{ outline_system_user }}"
     system: true
-    shell: '/sbin/nologin'
-    group: '{{ outline_system_group }}'
+    shell: "/sbin/nologin"
+    group: "{{ outline_system_group }}"
     createhome: false
 
-- name: enable and start postgresql service
+- name: Enable and start postgresql service
   service:
-    name: 'postgresql.service'
+    name: "postgresql.service"
     state: started
-    enabled: yes
+    enabled: true
 
-- name: create database for outline
+- name: Create database for outline
   become: true
   become_user: postgres
   postgresql_db:
-    name: '{{ outline_postgres_db }}'
+    name: "{{ outline_postgres_db }}"
 
-- name: create user for outline
+- name: Create user for outline
   become: true
   become_user: postgres
   postgresql_user:
-    db: '{{ outline_postgres_db }}'
-    name: '{{ outline_postgres_user }}'
-    password: '{{ outline_postgres_password }}'
-  no_log: yes
+    db: "{{ outline_postgres_db }}"
+    name: "{{ outline_postgres_user }}"
+    password: "{{ outline_postgres_password }}"
+  no_log: true
 
-- name: enable and start redis service
+- name: Enable and start redis service
   service:
-    name: 'redis.service'
+    name: "redis.service"
     state: started
-    enabled: yes
+    enabled: true
 
-- name: create outline home
+- name: Create outline home
   file:
-    path: '/srv/outline'
+    path: "/srv/outline"
     state: directory
-    owner: '{{ outline_system_user }}'
-    group: '{{ outline_system_group }}'
-    mode: 0775
+    owner: "{{ outline_system_user }}"
+    group: "{{ outline_system_group }}"
+    mode: "0775"
 
-- name: install outline
-  become: yes
-  become_user: '{{ outline_system_user }}'
+- name: Install outline
+  become: true
+  become_user: "{{ outline_system_user }}"
   git:
     repo: https://github.com/outline/outline.git
-    dest: '/srv/outline'
+    dest: "/srv/outline"
     version: v0.63.0
-    force: yes
+    force: true
 
-- name: yarn install
-  become: yes
-  become_user: '{{ outline_system_user }}'
+- name: Yarn install
+  become: true
+  become_user: "{{ outline_system_user }}"
   yarn:
-    path: '/srv/outline'
+    path: "/srv/outline"
     state: latest
 
-- name: create systemd service
+- name: Create systemd service
   template:
-    src: 'outline.service'
-    dest: '/etc/systemd/system/outline.service'
+    src: "outline.service"
+    dest: "/etc/systemd/system/outline.service"
   notify: service modified
 
-- name: copy env file
+- name: Copy env file
   template:
-    src: 'env'
-    dest: '/srv/outline/.env'
-    owner: '{{ outline_system_user }}'
-    group: '{{ outline_system_group }}'
+    src: "env"
+    dest: "/srv/outline/.env"
+    owner: "{{ outline_system_user }}"
+    group: "{{ outline_system_group }}"
 
-- name: copy outlaw patch
+- name: Copy outlaw patch
   copy:
-    src: 'outlaw.patch'
-    dest: '/srv/outline'
-    owner: '{{ outline_system_user }}'
-    group: '{{ outline_system_group }}'
+    src: "outlaw.patch"
+    dest: "/srv/outline"
+    owner: "{{ outline_system_user }}"
+    group: "{{ outline_system_group }}"
 
-- name: git apply outlaw patch
-  become: yes
-  become_user: '{{ outline_system_user }}'
+- name: Git apply outlaw patch
+  become: true
+  become_user: "{{ outline_system_user }}"
   shell: git apply outlaw.patch
   args:
-    chdir: '/srv/outline'
+    chdir: "/srv/outline"
 
-- name: copy teamlogo patch
+- name: Copy teamlogo patch
   copy:
-    src: 'teamlogo.patch'
-    dest: '/srv/outline'
-    owner: '{{ outline_system_user }}'
-    group: '{{ outline_system_group }}'
+    src: "teamlogo.patch"
+    dest: "/srv/outline"
+    owner: "{{ outline_system_user }}"
+    group: "{{ outline_system_group }}"
 
-- name: git apply teamlogo patch
-  become: yes
-  become_user: '{{ outline_system_user }}'
+- name: Git apply teamlogo patch
+  become: true
+  become_user: "{{ outline_system_user }}"
   shell: git apply teamlogo.patch
   args:
-    chdir: '/srv/outline'
+    chdir: "/srv/outline"
 
-- name: yarn build frontend
-  become: yes
-  become_user: '{{ outline_system_user }}'
+- name: Yarn build frontend
+  become: true
+  become_user: "{{ outline_system_user }}"
   shell: yarn build
   args:
-    chdir: '/srv/outline'
+    chdir: "/srv/outline"
 
-- name: yarn sequelize:migrate
-  become: yes
-  become_user: '{{ outline_system_user }}'
+- name: Yarn sequelize:migrate
+  become: true
+  become_user: "{{ outline_system_user }}"
   shell: yarn sequelize:migrate --env production-ssl-disabled
   args:
-    chdir: '/srv/outline'
+    chdir: "/srv/outline"
   notify: service modified
 
-- name: enable and start outline service
+- name: Enable and start outline service
   service:
-    name: 'outline.service'
+    name: "outline.service"
     state: started
     enabled: true
 

@@ -1,11 +1,11 @@
 ---
 # config
-rtorrent_user_name: 'rtorrent'
-rtorrent_group_name: 'media'
+rtorrent_user_name: "rtorrent"
+rtorrent_group_name: "media"
 rtorrent_user_id: 411
 rtorrent_group_id: 404
-rtorrent_user_home: '/var/lib/rtorrent'
-rtorrent_mnamer_home: '/var/lib/rtorrent'
+rtorrent_user_home: "/var/lib/rtorrent"
+rtorrent_mnamer_home: "/var/lib/rtorrent"
 
 rtorrent_min_peers: 40
 rtorrent_max_peers: 100
@@ -16,27 +16,27 @@ rtorrent_download_rate: 0
 rtorrent_upload_rate: 0
 
 rtorrent_schedules:
-  - 'monitor_diskspace, 15, 60, ((close_low_diskspace, 1000M))'
+  - "monitor_diskspace, 15, 60, ((close_low_diskspace, 1000M))"
   - 'watch_start, 11, 10, ((load.start, (cat, (cfg.watch), "start/*.torrent")))'
   - 'watch_load, 12, 10, ((load.normal, (cat, (cfg.watch), "load/*.torrent")))'
 
-rtorrent_port_range: '62820'
-rtorrent_port_random: yes
+rtorrent_port_range: "62820"
+rtorrent_port_random: true
 
-rtorrent_check_hash: no
-rtorrent_use_udp_trackers: yes
-rtorrent_encryption: 'allow_incoming,try_outgoing,enable_retry'
+rtorrent_check_hash: false
+rtorrent_use_udp_trackers: true
+rtorrent_encryption: "allow_incoming,try_outgoing,enable_retry"
 rtorrent_dht: auto
 rtorrent_dht_port: 6881
-rtorrent_peer_exchange: yes
+rtorrent_peer_exchange: true
 
-rtorrent_directory_downloads: '/var/lib/rtorrent/downloads'
-rtorrent_directory_session: '/var/lib/rtorrent/session'
-rtorrent_directory_watch: '/var/lib/rtorrent/watch'
-rtorrent_directory_logs: '/var/lib/rtorrent/logs'
-rtorrent_socket: '/var/lib/rtorrent/rtorrent.sock'
-rtorrent_lock: '/var/lib/rtorrent/rtorrent.lock'
-rtorrent_ui_host: '127.0.0.1'
+rtorrent_directory_downloads: "/var/lib/rtorrent/downloads"
+rtorrent_directory_session: "/var/lib/rtorrent/session"
+rtorrent_directory_watch: "/var/lib/rtorrent/watch"
+rtorrent_directory_logs: "/var/lib/rtorrent/logs"
+rtorrent_socket: "/var/lib/rtorrent/rtorrent.sock"
+rtorrent_lock: "/var/lib/rtorrent/rtorrent.lock"
+rtorrent_ui_host: "127.0.0.1"
 rtorrent_ui_port: 3000
 
 # vim: set et st=2 sts=2 sw=2 ts=2:

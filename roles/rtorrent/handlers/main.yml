@@ -1,18 +1,17 @@
 ---
-
-- name: systemctl daemon-reload
+- name: Systemctl daemon-reload
   listen: service modified
   service:
     daemon_reload: true
 
-- name: rtorrent restart
+- name: Rtorrent restart
   listen: service modified
   service:
     name: rtorrent
     state: restarted
     enabled: true
 
-- name: flood restart
+- name: Flood restart
   listen: service modified
   service:
     name: flood

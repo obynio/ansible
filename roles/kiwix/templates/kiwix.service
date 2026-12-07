@@ -10,7 +10,7 @@ User={{ kiwix_user_name }}
 Group={{ kiwix_group_name }}
 ProtectSystem=true
 ProtectKernelTunables=true
-ExecStart=/usr/bin/bash -c "/usr/local/bin/kiwix-serve -p {{ kiwix_port }} {{ kiwix_zim_serve }}"
+ExecStart=/bin/sh -c "/usr/local/bin/kiwix-serve -p {{ kiwix_port }} {{ kiwix_zim_serve }}"
 Restart=on-failure
 RestartSec=3
 

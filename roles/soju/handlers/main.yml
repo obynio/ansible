@@ -1,15 +1,14 @@
 ---
-
-- name: systemctl daemon-reload
+- name: Systemctl daemon-reload
   ansible.builtin.systemd:
     daemon_reload: true
 
-- name: systemctl restart sync
+- name: Systemctl restart sync
   ansible.builtin.systemd:
     name: sync-soju-cert.service
     state: started
 
-- name: systemctl restart soju
+- name: Systemctl restart soju
   ansible.builtin.systemd:
     name: soju
     state: restarted

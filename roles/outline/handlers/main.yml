@@ -1,13 +1,11 @@
 ---
-
-- name: systemctl daemon-reload
+- name: Systemctl daemon-reload
   listen: service modified
   service:
     daemon_reload: true
 
-- name: outline restart
+- name: Outline restart
   listen: service modified
   service:
     name: outline
     state: restarted
-

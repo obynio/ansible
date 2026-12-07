@@ -1,7 +1,7 @@
 ---
 # config
 kiwix_user_name: kiwix
-kiwix_group_name: srv
+kiwix_group_name: kiwix
 kiwix_user_home: /var/lib/kiwix
 kiwix_zim_serve: /var/lib/kiwix/*.zim
 kiwix_port: 8080

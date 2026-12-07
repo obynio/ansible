@@ -9,22 +9,21 @@ caddy_user_home: /var/lib/caddy
 caddy_user_id: 950
 caddy_group_id: 950
 caddy_env_vars: []
-
 # vhosts
 caddy_vhosts: []
 caddy_vhost_defaults:
   tls: true
   compress: true
-  proxy_host: null
+  proxy_host:
   proxy_transparent_disable: false
   use_xscheme_https: false
   security_headers: false
   file_server: false
   basicauth: false
-  basicauth_path: '/'
-  root: null
-  php_fastcgi_enabled: null
-  php_fastcgi_path: null
+  basicauth_path: "/"
+  root:
+  php_fastcgi_enabled:
+  php_fastcgi_path:
   responds: []
   rewrites: []
 

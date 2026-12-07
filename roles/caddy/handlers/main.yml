@@ -1,17 +1,16 @@
 ---
-
-- name: systemctl daemon-reload
+- name: Systemctl daemon-reload
   listen: service modified
   service:
     daemon_reload: true
 
-- name: caddy restart
+- name: Caddy restart
   listen: service modified
   service:
     name: caddy
     state: restarted
 
-- name: caddy reload
+- name: Caddy reload
   service:
     name: caddy
     state: reloaded

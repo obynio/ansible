@@ -2,7 +2,7 @@
 # config
 soju_user_name: soju
 soju_group_name: soju
-soju_user_home: '/var/lib/soju'
+soju_user_home: "/var/lib/soju"
 soju_title: Joker
 soju_http_origin: irc.leon.re
 soju_cert_domain: irc.leon.re

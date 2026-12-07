@@ -1,6 +1,5 @@
 ---
-
-- name: systemctl daemon-reload
+- name: Systemctl daemon-reload
   listen: systemd reload
   service:
     daemon_reload: true
